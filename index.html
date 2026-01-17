@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pawzen Pet Salon - Lenexa, KS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Lato:wght@400;700;900&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    .font-display {
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .font-body {
+      font-family: 'Lato', system-ui, sans-serif;
+    }
+    @keyframes float-zen {
+      0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+      50% { transform: translateY(-25px) rotate(5deg); opacity: 0.6; }
+    }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(167, 243, 208, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(167, 243, 208, 0.6); }
+    }
+    @keyframes slide-in-up {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes ripple {
+      0% {
+        transform: scale(0.8);
+        opacity: 0.8;
+      }
+      100% {
+        transform: scale(2);
+        opacity: 0;
+      }
+    }
+    .float-paw {
+      animation: float-zen 6s ease-in-out infinite;
+    }
+    .card-hover {
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-12px);
+    }
+    .zen-pattern {
+      background-image: 
+        radial-gradient(circle at 20% 30%, rgba(167, 243, 208, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(251, 207, 232, 0.1) 0%, transparent 50%);
+    }
+    .wave-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg width='100' height='20' viewBox='0 0 100 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 10 Q 25 0, 50 10 T 100 10' stroke='rgba(167,243,208,0.2)' fill='none' stroke-width='2'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-body">
+  <div id="app-container" class="w-full h-full overflow-auto" style="background-color: #F5F9F7;"><!-- Hero Section -->
+   <header class="relative overflow-hidden" style="background: linear-gradient(135deg, #86EFAC 0%, #6EE7B7 50%, #4ADE80 100%);">
+    <div class="absolute inset-0 zen-pattern"></div><!-- Floating paw prints -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+     <svg class="float-paw absolute" style="width: 50px; height: 50px; left: 10%; top: 20%; animation-delay: 0s;" viewbox="0 0 50 50" fill="rgba(255,255,255,0.4)"><ellipse cx="25" cy="35" rx="8" ry="10" /> <ellipse cx="15" cy="20" rx="5" ry="7" /> <ellipse cx="25" cy="18" rx="5" ry="7" /> <ellipse cx="35" cy="20" rx="5" ry="7" /> <ellipse cx="25" cy="15" rx="4" ry="6" />
+     </svg>
+     <svg class="float-paw absolute" style="width: 40px; height: 40px; left: 85%; top: 60%; animation-delay: 2s;" viewbox="0 0 50 50" fill="rgba(255,255,255,0.4)"><ellipse cx="25" cy="35" rx="8" ry="10" /> <ellipse cx="15" cy="20" rx="5" ry="7" /> <ellipse cx="25" cy="18" rx="5" ry="7" /> <ellipse cx="35" cy="20" rx="5" ry="7" /> <ellipse cx="25" cy="15" rx="4" ry="6" />
+     </svg>
+     <svg class="float-paw absolute" style="width: 45px; height: 45px; left: 70%; top: 25%; animation-delay: 4s;" viewbox="0 0 50 50" fill="rgba(255,255,255,0.4)"><ellipse cx="25" cy="35" rx="8" ry="10" /> <ellipse cx="15" cy="20" rx="5" ry="7" /> <ellipse cx="25" cy="18" rx="5" ry="7" /> <ellipse cx="35" cy="20" rx="5" ry="7" /> <ellipse cx="25" cy="15" rx="4" ry="6" />
+     </svg>
+    </div>
+    <div class="relative max-w-7xl mx-auto px-6 py-20 md:py-28">
+     <div class="flex flex-col lg:flex-row items-center gap-12"><!-- Content -->
+      <div class="flex-1 text-center lg:text-left">
+       <div class="inline-flex items-center gap-2 px-5 py-3 rounded-full mb-6" style="background-color: rgba(255,255,255,0.95); box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+        <div class="flex items-center gap-1" style="color: #FBBF24;">
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+         </svg>
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+         </svg>
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+         </svg>
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+         </svg>
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+         </svg>
+        </div><span id="rating-display" class="font-bold text-lg" style="color: #0F172A;">5.0</span> <span style="color: #64748B;">·</span> <span id="review-count-display" style="color: #64748B;">35 Reviews</span>
+       </div>
+       <h1 id="business-name" class="font-display text-5xl md:text-7xl font-bold mb-4" style="color: #FFFFFF; text-shadow: 0 4px 20px rgba(0,0,0,0.25); line-height: 1.1;">Pawzen Pet Salon</h1>
+       <p id="business-type" class="text-2xl md:text-3xl font-bold mb-6" style="color: #FEF3C7;">Pet Grooming</p>
+       <p id="hero-heading" class="text-xl md:text-2xl font-bold mb-4 opacity-95" style="color: #FFFFFF;">Trusted by Amber's Loyal Customers for Years</p>
+       <p id="hero-subheading" class="text-lg mb-6 opacity-90" style="color: #D1FAE5;">Quick Appointments • Nervous Dogs Welcome • Beautiful Results</p>
+       <div class="inline-block px-6 py-3 rounded-full mb-8" style="background: linear-gradient(135deg, #FBCFE8, #F9A8D4); box-shadow: 0 4px 15px rgba(251, 113, 133, 0.4);"><span id="tagline" class="font-bold text-lg" style="color: #831843;">🐾 Where Nervous Dogs Feel at Ease</span>
+       </div>
+       <div class="flex flex-wrap gap-3 justify-center lg:justify-start mb-8">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full" style="background-color: rgba(254, 240, 138, 0.95);">
+         <svg class="w-5 h-5" style="color: #92400E;" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+         </svg><span id="hours-display" class="font-bold text-sm" style="color: #92400E;">Opens 7 AM Tue</span>
+        </div>
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full" style="background-color: rgba(167, 243, 208, 0.95);">
+         <svg class="w-5 h-5" style="color: #065F46;" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+         </svg><span class="font-bold text-sm" style="color: #065F46;">♿ Accessible</span>
+        </div>
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full" style="background-color: rgba(255, 255, 255, 0.95);">
+         <svg class="w-5 h-5" style="color: #0F172A;" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+         </svg><span class="font-bold text-sm" style="color: #0F172A;">💳 All Payment Types</span>
+        </div>
+       </div>
+       <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"><a href="tel:9137073452" id="cta-button" class="inline-flex items-center justify-center gap-3 px-10 py-5 rounded-2xl font-bold text-lg transition-all hover:scale-105" style="background-color: #FB7185; color: #FFFFFF; box-shadow: 0 10px 30px rgba(251, 113, 133, 0.4);">
+         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+         </svg><span id="cta-text">Book with Amber</span> </a> <a href="https://maps.google.com/?q=9139+Caenen+Lake+Rd+Lenexa+KS+66215" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 px-10 py-5 rounded-2xl font-bold text-lg transition-all hover:scale-105" style="border: 3px solid #FFFFFF; color: #FFFFFF; background-color: rgba(255,255,255,0.15);">
+         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+         </svg> Get Directions </a>
+       </div>
+      </div><!-- Illustration -->
+      <div class="flex-shrink-0">
+       <svg width="320" height="320" viewbox="0 0 320 320" class="drop-shadow-2xl"><!-- Background circles --> <circle cx="160" cy="160" r="145" fill="rgba(255,255,255,0.2)" /> <circle cx="160" cy="160" r="125" fill="rgba(255,255,255,0.25)" /> <!-- Zen stones stack --> <g transform="translate(80, 240)">
+         <ellipse cx="0" cy="0" rx="35" ry="12" fill="#94A3B8" opacity="0.3" />
+         <ellipse cx="0" cy="-8" rx="30" ry="18" fill="#CBD5E1" />
+         <ellipse cx="0" cy="-25" rx="25" ry="15" fill="#D1D5DB" />
+         <ellipse cx="0" cy="-40" rx="20" ry="12" fill="#E5E7EB" />
+        </g> <!-- Central peaceful dog scene --> <g transform="translate(160, 170)"><!-- Grooming table -->
+         <rect x="-60" y="20" width="120" height="6" rx="3" fill="#D1D5DB" />
+         <rect x="-55" y="26" width="4" height="35" fill="#9CA3AF" />
+         <rect x="51" y="26" width="4" height="35" fill="#9CA3AF" /> <!-- Relaxed dog (Yuki) -->
+         <g transform="translate(0, -10)"><!-- Body -->
+          <ellipse cx="0" cy="25" rx="28" ry="20" fill="#F5F5DC" />
+          <ellipse cx="-8" cy="22" rx="12" ry="10" fill="#FAEBD7" />
+          <ellipse cx="8" cy="22" rx="12" ry="10" fill="#FAEBD7" /> <!-- Head - calm and relaxed -->
+          <ellipse cx="0" cy="0" rx="22" ry="18" fill="#F5F5DC" />
+          <ellipse cx="0" cy="2" rx="16" ry="12" fill="#FFFFFF" /> <!-- Peaceful closed eyes -->
+          <path d="M -8 -2 Q -5 0, -2 -2" stroke="#0F172A" stroke-width="2.5" fill="none" stroke-linecap="round" />
+          <path d="M 2 -2 Q 5 0, 8 -2" stroke="#0F172A" stroke-width="2.5" fill="none" stroke-linecap="round" /> <!-- Small smile -->
+          <path d="M -6 6 Q 0 9 6 6" stroke="#0F172A" stroke-width="2" fill="none" stroke-linecap="round" /> <!-- Ears - relaxed -->
+          <ellipse cx="-18" cy="-5" rx="8" ry="14" fill="#E8DCC8" transform="rotate(-25 -18 -5)" />
+          <ellipse cx="18" cy="-5" rx="8" ry="14" fill="#E8DCC8" transform="rotate(25 18 -5)" /> <!-- Nose -->
+          <ellipse cx="0" cy="4" rx="4" ry="3" fill="#0F172A" /> <!-- Legs -->
+          <rect x="-20" y="40" width="6" height="16" rx="3" fill="#E8DCC8" />
+          <rect x="-6" y="40" width="6" height="16" rx="3" fill="#E8DCC8" />
+          <rect x="0" y="40" width="6" height="16" rx="3" fill="#E8DCC8" />
+          <rect x="14" y="40" width="6" height="16" rx="3" fill="#E8DCC8" /> <!-- Tail - wagging gently -->
+          <path d="M 25 20 Q 32 15 35 22" stroke="#E8DCC8" stroke-width="8" fill="none" stroke-linecap="round" /> <!-- Peace hearts above dog -->
+          <g opacity="0.7">
+           <path d="M -30 -25 C -32 -28, -36 -28, -38 -25 Q -38 -22, -35 -19 L -30 -15 L -25 -19 Q -22 -22, -22 -25 C -24 -28, -28 -28, -30 -25 Z" fill="#FB7185" />
+           <path d="M 30 -20 C 28 -23, 24 -23, 22 -20 Q 22 -17, 25 -14 L 30 -10 L 35 -14 Q 38 -17, 38 -20 C 36 -23, 32 -23, 30 -20 Z" fill="#A7F3D0" />
+          </g>
+         </g> <!-- Amber (groomer) -->
+         <g transform="translate(-65, -20)"><!-- Body -->
+          <rect x="-15" y="10" width="30" height="45" rx="8" fill="#86EFAC" /> <!-- Arms -->
+          <rect x="-25" y="15" width="10" height="25" rx="5" fill="#6EE7B7" />
+          <rect x="15" y="15" width="10" height="25" rx="5" fill="#6EE7B7" /> <!-- Head -->
+          <circle cx="0" cy="0" r="14" fill="#FBBF24" /> <!-- Hair -->
+          <path d="M -12 -5 Q -14 -12, -8 -14 Q -2 -16, 4 -14 Q 10 -12, 8 -5" fill="#78350F" /> <!-- Friendly eyes -->
+          <circle cx="-5" cy="0" r="2" fill="#0F172A" />
+          <circle cx="5" cy="0" r="2" fill="#0F172A" />
+          <circle cx="-4" cy="-1" r="1" fill="#FFFFFF" />
+          <circle cx="6" cy="-1" r="1" fill="#FFFFFF" /> <!-- Warm smile -->
+          <path d="M -6 6 Q 0 9 6 6" stroke="#0F172A" stroke-width="2" fill="none" stroke-linecap="round" /> <!-- Hand with brush -->
+          <g transform="translate(-30, 35)">
+           <rect x="0" y="0" width="8" height="14" rx="2" fill="#F9A8D4" />
+           <rect x="1" y="14" width="6" height="8" rx="1" fill="#C084FC" />
+          </g>
+         </g> <!-- Spa/zen elements -->
+         <g transform="translate(70, -10)"><!-- Towels -->
+          <rect x="0" y="0" width="25" height="8" rx="2" fill="#A7F3D0" />
+          <rect x="0" y="10" width="25" height="8" rx="2" fill="#FBCFE8" />
+          <rect x="0" y="20" width="25" height="8" rx="2" fill="#FDE68A" /> <!-- Shampoo bottles -->
+          <g transform="translate(5, 35)">
+           <rect x="0" y="0" width="6" height="14" rx="3" fill="#86EFAC" />
+           <rect x="0" y="-3" width="6" height="3" rx="1" fill="#6EE7B7" />
+           <rect x="9" y="2" width="6" height="12" rx="3" fill="#FBCFE8" />
+           <rect x="9" y="-1" width="6" height="3" rx="1" fill="#F9A8D4" />
+          </g>
+         </g>
+        </g> <!-- Floating spa leaves --> <g opacity="0.6">
+         <ellipse cx="90" cy="110" rx="15" ry="8" fill="#86EFAC" transform="rotate(-20 90 110)" />
+         <ellipse cx="240" cy="130" rx="12" ry="7" fill="#A7F3D0" transform="rotate(15 240 130)" />
+         <ellipse cx="250" cy="230" rx="14" ry="8" fill="#FBCFE8" transform="rotate(-10 250 230)" />
+        </g> <!-- Zen sparkles --> <g fill="#FEF08A" opacity="0.7">
+         <circle cx="110" cy="90" r="3" />
+         <circle cx="220" cy="100" r="4" />
+         <circle cx="100" cy="240" r="3" />
+         <circle cx="230" cy="250" r="4" />
+         <polygon points="140,70 141,75 146,75 142,78 143,83 140,80 137,83 138,78 134,75 139,75" />
+         <polygon points="200,85 201,90 206,90 202,93 203,98 200,95 197,98 198,93 194,90 199,90" />
+        </g>
+       </svg>
+      </div>
+     </div>
+    </div><!-- Wave Bottom -->
+    <div class="absolute bottom-0 left-0 right-0">
+     <svg viewbox="0 0 1440 100" fill="none" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="none" class="w-full h-16"><path d="M0 100L60 85C120 70 240 40 360 30C480 20 600 30 720 40C840 50 960 60 1080 65C1200 70 1320 70 1380 70L1440 70V100H0Z" fill="#F5F9F7" />
+     </svg>
+    </div>
+   </header><!-- Info Cards -->
+   <section class="py-12" style="background-color: #F5F9F7;">
+    <div class="max-w-7xl mx-auto px-6">
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-6"><!-- Location Card -->
+      <div class="card-hover rounded-3xl p-6" style="background: linear-gradient(135deg, #FFFFFF 0%, #F5F9F7 100%); box-shadow: 0 10px 30px rgba(134, 239, 172, 0.15);">
+       <div class="flex items-start gap-4">
+        <div class="w-16 h-16 rounded-2xl flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, #86EFAC, #6EE7B7);">
+         <svg class="w-8 h-8" fill="none" stroke="#FFFFFF" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+         </svg>
+        </div>
+        <div>
+         <h3 class="font-display font-bold text-lg mb-2" style="color: #0F172A;">Visit Us</h3>
+         <p id="address-display" class="text-sm leading-relaxed" style="color: #64748B;">9139 Caenen Lake Rd</p>
+         <p id="city-state-display" class="text-sm leading-relaxed" style="color: #64748B;">Lenexa, KS 66215</p>
+         <p id="location-detail-display" class="text-xs mt-1 font-semibold" style="color: #4ADE80;">📍 Lenexa Coin Laundry</p>
+        </div>
+       </div>
+      </div><!-- Phone Card -->
+      <div class="card-hover rounded-3xl p-6" style="background: linear-gradient(135deg, #FFFFFF 0%, #F5F9F7 100%); box-shadow: 0 10px 30px rgba(134, 239, 172, 0.15);">
+       <div class="flex items-start gap-4">
+        <div class="w-16 h-16 rounded-2xl flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, #FB7185, #F43F5E);">
+         <svg class="w-8 h-8" fill="none" stroke="#FFFFFF" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+         </svg>
+        </div>
+        <div>
+         <h3 class="font-display font-bold text-lg mb-2" style="color: #0F172A;">Call Amber</h3><a href="tel:9137073452" id="phone-display" class="text-sm font-bold hover:underline" style="color: #FB7185;">(913) 707-3452</a>
+         <p class="text-sm mt-1" style="color: #64748B;">Expert groomer since 2018+</p>
+        </div>
+       </div>
+      </div><!-- Payment Card -->
+      <div class="card-hover rounded-3xl p-6" style="background: linear-gradient(135deg, #FFFFFF 0%, #F5F9F7 100%); box-shadow: 0 10px 30px rgba(134, 239, 172, 0.15);">
+       <div class="flex items-start gap-4">
+        <div class="w-16 h-16 rounded-2xl flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, #C084FC, #A855F7);">
+         <svg class="w-8 h-8" fill="none" stroke="#FFFFFF" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+         </svg>
+        </div>
+        <div>
+         <h3 class="font-display font-bold text-lg mb-2" style="color: #0F172A;">Easy Payment</h3>
+         <p class="text-sm leading-relaxed" style="color: #64748B;">💳 Credit &amp; Debit cards</p>
+         <p class="text-sm leading-relaxed" style="color: #64748B;">📱 NFC mobile payments</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Services Section -->
+   <section class="py-20" style="background: linear-gradient(180deg, #F5F9F7 0%, #FFFFFF 100%);">
+    <div class="max-w-7xl mx-auto px-6">
+     <div class="text-center mb-16">
+      <div class="inline-block px-6 py-3 rounded-full mb-4" style="background: linear-gradient(135deg, #FBCFE8, #F9A8D4);"><span class="font-bold" style="color: #9F1239;">✨ Amber's Approach</span>
+      </div>
+      <h2 id="services-title" class="font-display text-4xl md:text-5xl font-bold mb-4" style="color: #0F172A;">The Pawzen Difference</h2>
+      <p class="text-xl max-w-2xl mx-auto" style="color: #64748B;">Years of expertise creating calm, beautiful experiences</p>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-8"><!-- Service 1 -->
+      <div class="card-hover rounded-3xl p-8 text-center" style="background: linear-gradient(135deg, #F5F9F7 0%, #FFFFFF 100%); border: 3px solid #D1FAE5;">
+       <div class="w-24 h-24 mx-auto mb-6 rounded-3xl flex items-center justify-center" style="background: linear-gradient(135deg, #86EFAC, #6EE7B7);"><span class="text-5xl">💚</span>
+       </div>
+       <h3 class="font-display text-2xl font-bold mb-4" style="color: #0F172A;">Nervous Dogs Welcome</h3>
+       <p class="leading-relaxed text-lg mb-4" style="color: #64748B;">Amber puts anxious dogs at ease immediately - your baby will leave looking and feeling like a new dog!</p>
+       <div class="inline-block px-4 py-2 rounded-full" style="background-color: #D1FAE5;"><span class="font-bold" style="color: #065F46;">Yuki Approved ✓</span>
+       </div>
+      </div><!-- Service 2 -->
+      <div class="card-hover rounded-3xl p-8 text-center" style="background: linear-gradient(135deg, #F5F9F7 0%, #FFFFFF 100%); border: 3px solid #D1FAE5;">
+       <div class="w-24 h-24 mx-auto mb-6 rounded-3xl flex items-center justify-center" style="background: linear-gradient(135deg, #FB7185, #F43F5E);"><span class="text-5xl">⏱️</span>
+       </div>
+       <h3 class="font-display text-2xl font-bold mb-4" style="color: #0F172A;">Quick Appointments</h3>
+       <p class="leading-relaxed text-lg mb-4" style="color: #64748B;">Short time frames mean your dogs aren't stuck there all day - efficient service without compromise</p>
+       <div class="inline-block px-4 py-2 rounded-full" style="background-color: #FBCFE8;"><span class="font-bold" style="color: #9F1239;">Fast &amp; Gentle</span>
+       </div>
+      </div><!-- Service 3 -->
+      <div class="card-hover rounded-3xl p-8 text-center" style="background: linear-gradient(135deg, #F5F9F7 0%, #FFFFFF 100%); border: 3px solid #D1FAE5;">
+       <div class="w-24 h-24 mx-auto mb-6 rounded-3xl flex items-center justify-center" style="background: linear-gradient(135deg, #C084FC, #A855F7);"><span class="text-5xl">⭐</span>
+       </div>
+       <h3 class="font-display text-2xl font-bold mb-4" style="color: #0F172A;">Beautiful Results</h3>
+       <p class="leading-relaxed text-lg mb-4" style="color: #64748B;">Amber does a fantastic, beautiful job every time - customers have trusted her for years</p>
+       <div class="inline-block px-4 py-2 rounded-full" style="background-color: #E9D5FF;"><span class="font-bold" style="color: #6B21A8;">6+ Years Experience</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Reviews Section -->
+   <section class="py-20" style="background-color: #F5F9F7;">
+    <div class="max-w-7xl mx-auto px-6">
+     <div class="text-center mb-16">
+      <div class="inline-block px-6 py-3 rounded-full mb-4" style="background: linear-gradient(135deg, #FEF3C7, #FDE68A);"><span class="font-bold" style="color: #92400E;">⭐ Perfect 5.0 Stars · 35 Reviews</span>
+      </div>
+      <h2 id="reviews-title" class="font-display text-4xl md:text-5xl font-bold mb-4" style="color: #0F172A;">Loved by Dogs &amp; Their Owners</h2>
+      <p class="text-xl max-w-2xl mx-auto" style="color: #64748B;">Years of trust, care, and beautiful grooming</p>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-8"><!-- Review 1 -->
+      <div class="card-hover rounded-3xl p-8" style="background: linear-gradient(135deg, #FFFFFF 0%, #F5F9F7 100%); box-shadow: 0 10px 30px rgba(134, 239, 172, 0.15);">
+       <div class="flex items-center gap-4 mb-6">
+        <div class="w-14 h-14 rounded-full flex items-center justify-center font-bold text-xl" style="background: linear-gradient(135deg, #86EFAC, #6EE7B7); color: #FFFFFF;">
+         JM
+        </div>
+        <div>
+         <h4 class="font-display font-bold" style="color: #0F172A;">Jane McDowell</h4>
+         <p class="text-sm" style="color: #64748B;">Local Guide · A year ago</p>
+        </div>
+       </div>
+       <div class="flex items-center gap-1 mb-4" style="color: #FBBF24;">
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+         <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+         <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+         <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+         <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+         <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+       </div>
+       <p class="leading-relaxed mb-4" style="color: #64748B;">"My Yuki can be nervous about meeting new people and being in new places. But Amber put my dog at ease immediately. And Yuki left her appointment looking and feeling like a new person (dog)! I feel so fortunate to have been referred to her."</p>
+       <div class="flex items-center gap-2"><span class="text-2xl">💚</span> <span class="text-sm font-bold" style="color: #4ADE80;">Nervous Dog Success</span>
+       </div>
+      </div><!-- Review 2 -->
+      <div class="card-hover rounded-3xl p-8" style="background: linear-gradient(135deg, #FFFFFF 0%, #F5F9F7 100%); box-shadow: 0 10px 30px rgba(134, 239, 172, 0.15);">
+       <div class="flex items-center gap-4 mb-6">
+        <div class="w-14 h-14 rounded-full flex items-center justify-center font-bold text-xl" style="background: linear-gradient(135deg, #FB7185, #F43F5E); color: #FFFFFF;">
+         JW
+        </div>
+        <div>
+         <h4 class="font-display font-bold" style="color: #0F172A;">Julie W</h4>
+         <p class="text-sm" style="color: #64748B;">8 months ago</p>
+        </div>
+       </div>
+       <div class="flex items-center gap-1 mb-4" style="color: #FBBF24;">
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+         <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+         <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+         <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+         <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+         <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+       </div>
+       <p class="leading-relaxed mb-4" style="color: #64748B;">"We've been going to Amber for years. Our dogs love her! We enjoy the short time frames so the dogs aren't stuck there all day. She does a fantastic job."</p>
+       <div class="flex items-center gap-2"><span class="text-2xl">⏱️</span> <span class="text-sm font-bold" style="color: #FB7185;">Quick &amp; Loving</span>
+       </div>
+      </div><!-- Review 3 -->
+      <div class="card-hover rounded-3xl p-8" style="background: linear-gradient(135deg, #FFFFFF 0%, #F5F9F7 100%); box-shadow: 0 10px 30px rgba(134, 239, 172, 0.15);">
+       <div class="flex items-center gap-4 mb-6">
+        <div class="w-14 h-14 rounded-full flex items-center justify-center font-bold text-xl" style="background: linear-gradient(135deg, #C084FC, #A855F7); color: #FFFFFF;">
+         LH
+        </div>
+        <div>
+         <h4 class="font-display font-bold" style="color: #0F172A;">Lynn Hiller</h4>
+         <p class="text-sm" style="color: #64748B;">Local Guide · 6 years ago</p>
+        </div>
+       </div>
+       <div class="flex items-center gap-1 mb-4" style="color: #FBBF24;">
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+         <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+         <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+         <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+         <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+         <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+       </div>
+       <p class="leading-relaxed mb-4" style="color: #64748B;">"Amber is the best! We've used her for years for both our dogs. They love her, and Amber does a beautiful job!"</p>
+       <div class="flex items-center gap-2"><span class="text-2xl">🏆</span> <span class="text-sm font-bold" style="color: #A855F7;">6+ Year Customer</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- CTA Section -->
+   <section class="py-20 relative overflow-hidden" style="background: linear-gradient(135deg, #86EFAC 0%, #6EE7B7 50%, #4ADE80 100%);">
+    <div class="absolute inset-0 zen-pattern"></div>
+    <div class="relative max-w-4xl mx-auto px-6 text-center">
+     <h2 class="font-display text-4xl md:text-5xl font-bold mb-6" style="color: #FFFFFF; text-shadow: 0 4px 20px rgba(0,0,0,0.25);">Experience Amber's Gentle Touch</h2>
+     <p class="text-2xl mb-10 opacity-95" style="color: #FEF3C7;">Perfect for nervous dogs • Quick appointments • Beautiful results</p><a href="tel:9137073452" class="inline-flex items-center justify-center gap-3 px-12 py-6 rounded-2xl font-bold text-xl transition-all hover:scale-105" style="background-color: #FB7185; color: #FFFFFF; box-shadow: 0 10px 30px rgba(251, 113, 133, 0.4);">
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+      </svg> Call (913) 707-3452 </a>
+    </div>
+   </section><!-- Footer -->
+   <footer class="py-10" style="background-color: #0F172A;">
+    <div class="max-w-7xl mx-auto px-6">
+     <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3"><span class="text-4xl">🐾</span>
+       <div><span class="font-display text-2xl font-bold block" style="color: #FFFFFF;">Pawzen Pet Salon</span> <span class="text-sm" style="color: #86EFAC;">Where Nervous Dogs Feel at Ease</span>
+       </div>
+      </div>
+      <div class="text-center md:text-right">
+       <p style="color: #D1FAE5;">9139 Caenen Lake Rd, Lenexa, KS 66215</p>
+       <p class="text-sm mt-1" style="color: #A7F3D0;">Lenexa Coin Laundry</p>
+       <p class="text-sm mt-2" style="color: #86EFAC;">© 2026 Pawzen Pet Salon · All Rights Reserved</p>
+      </div>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      business_name: "Pawzen Pet Salon",
+      business_type: "Pet Grooming",
+      hero_heading: "Trusted by Amber's Loyal Customers for Years",
+      hero_subheading: "Quick Appointments • Nervous Dogs Welcome • Beautiful Results",
+      tagline: "🐾 Where Nervous Dogs Feel at Ease",
+      address: "9139 Caenen Lake Rd",
+      city_state: "Lenexa, KS 66215",
+      location_detail: "📍 Lenexa Coin Laundry",
+      phone: "(913) 707-3452",
+      hours: "Opens 7 AM Tue",
+      rating: "5.0",
+      review_count: "35 Reviews",
+      cta_text: "Book with Amber",
+      services_heading: "The Pawzen Difference",
+      reviews_heading: "Loved by Dogs & Their Owners",
+      background_color: "#F5F9F7",
+      secondary_color: "#86EFAC",
+      text_color: "#0F172A",
+      primary_color: "#FB7185",
+      accent_color: "#6EE7B7",
+      font_family: "Lato, system-ui, sans-serif",
+      font_size: 16
+    };
+
+    async function onConfigChange(config) {
+      const businessNameEl = document.getElementById('business-name');
+      if (businessNameEl) businessNameEl.textContent = config.business_name || defaultConfig.business_name;
+
+      const businessTypeEl = document.getElementById('business-type');
+      if (businessTypeEl) businessTypeEl.textContent = config.business_type || defaultConfig.business_type;
+
+      const heroHeadingEl = document.getElementById('hero-heading');
+      if (heroHeadingEl) heroHeadingEl.textContent = config.hero_heading || defaultConfig.hero_heading;
+
+      const heroSubheadingEl = document.getElementById('hero-subheading');
+      if (heroSubheadingEl) heroSubheadingEl.textContent = config.hero_subheading || defaultConfig.hero_subheading;
+
+      const taglineEl = document.getElementById('tagline');
+      if (taglineEl) taglineEl.textContent = config.tagline || defaultConfig.tagline;
+
+      const addressEl = document.getElementById('address-display');
+      if (addressEl) addressEl.textContent = config.address || defaultConfig.address;
+
+      const cityStateEl = document.getElementById('city-state-display');
+      if (cityStateEl) cityStateEl.textContent = config.city_state || defaultConfig.city_state;
+
+      const locationDetailEl = document.getElementById('location-detail-display');
+      if (locationDetailEl) locationDetailEl.textContent = config.location_detail || defaultConfig.location_detail;
+
+      const phoneEl = document.getElementById('phone-display');
+      if (phoneEl) phoneEl.textContent = config.phone || defaultConfig.phone;
+
+      const hoursEl = document.getElementById('hours-display');
+      if (hoursEl) hoursEl.textContent = config.hours || defaultConfig.hours;
+
+      const ratingEl = document.getElementById('rating-display');
+      if (ratingEl) ratingEl.textContent = config.rating || defaultConfig.rating;
+
+      const reviewCountEl = document.getElementById('review-count-display');
+      if (reviewCountEl) reviewCountEl.textContent = config.review_count || defaultConfig.review_count;
+
+      const ctaTextEl = document.getElementById('cta-text');
+      if (ctaTextEl) ctaTextEl.textContent = config.cta_text || defaultConfig.cta_text;
+
+      const servicesEl = document.getElementById('services-title');
+      if (servicesEl) servicesEl.textContent = config.services_heading || defaultConfig.services_heading;
+
+      const reviewsEl = document.getElementById('reviews-title');
+      if (reviewsEl) reviewsEl.textContent = config.reviews_heading || defaultConfig.reviews_heading;
+
+      const backgroundColor = config.background_color || defaultConfig.background_color;
+      const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const primaryColor = config.primary_color || defaultConfig.primary_color;
+      const accentColor = config.accent_color || defaultConfig.accent_color;
+
+      const appContainer = document.getElementById('app-container');
+      if (appContainer) appContainer.style.backgroundColor = backgroundColor;
+
+      const header = document.querySelector('header');
+      if (header) header.style.background = `linear-gradient(135deg, ${secondaryColor} 0%, ${accentColor} 50%, ${accentColor} 100%)`;
+
+      const ctaButton = document.getElementById('cta-button');
+      if (ctaButton) {
+        ctaButton.style.backgroundColor = primaryColor;
+        ctaButton.style.color = '#FFFFFF';
+      }
+
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      document.body.style.fontFamily = fontFamily;
+
+      const fontSize = config.font_size || defaultConfig.font_size;
+      document.body.style.fontSize = `${fontSize}px`;
+      
+      const headings = document.querySelectorAll('.font-display');
+      headings.forEach(h => {
+        if (h.classList.contains('text-7xl') || h.classList.contains('md:text-7xl')) {
+          h.style.fontSize = `${fontSize * 3.5}px`;
+        } else if (h.classList.contains('text-5xl') || h.classList.contains('md:text-5xl')) {
+          h.style.fontSize = `${fontSize * 2.5}px`;
+        } else if (h.classList.contains('text-4xl')) {
+          h.style.fontSize = `${fontSize * 2}px`;
+        } else if (h.classList.contains('text-3xl')) {
+          h.style.fontSize = `${fontSize * 1.75}px`;
+        } else if (h.classList.contains('text-2xl')) {
+          h.style.fontSize = `${fontSize * 1.5}px`;
+        }
+      });
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.secondary_color || defaultConfig.secondary_color,
+            set: (value) => {
+              config.secondary_color = value;
+              window.elementSdk.setConfig({ secondary_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.primary_color || defaultConfig.primary_color,
+            set: (value) => {
+              config.primary_color = value;
+              window.elementSdk.setConfig({ primary_color: value });
+            }
+          },
+          {
+            get: () => config.accent_color || defaultConfig.accent_color,
+            set: (value) => {
+              config.accent_color = value;
+              window.elementSdk.setConfig({ accent_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => {
+            config.font_family = value;
+            window.elementSdk.setConfig({ font_family: value });
+          }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => {
+            config.font_size = value;
+            window.elementSdk.setConfig({ font_size: value });
+          }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['business_name', config.business_name || defaultConfig.business_name],
+        ['business_type', config.business_type || defaultConfig.business_type],
+        ['hero_heading', config.hero_heading || defaultConfig.hero_heading],
+        ['hero_subheading', config.hero_subheading || defaultConfig.hero_subheading],
+        ['tagline', config.tagline || defaultConfig.tagline],
+        ['address', config.address || defaultConfig.address],
+        ['city_state', config.city_state || defaultConfig.city_state],
+        ['location_detail', config.location_detail || defaultConfig.location_detail],
+        ['phone', config.phone || defaultConfig.phone],
+        ['hours', config.hours || defaultConfig.hours],
+        ['rating', config.rating || defaultConfig.rating],
+        ['review_count', config.review_count || defaultConfig.review_count],
+        ['cta_text', config.cta_text || defaultConfig.cta_text],
+        ['services_heading', config.services_heading || defaultConfig.services_heading],
+        ['reviews_heading', config.reviews_heading || defaultConfig.reviews_heading]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9bf3fd3c64e16a1f',t:'MTc2ODYzMzM2OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
